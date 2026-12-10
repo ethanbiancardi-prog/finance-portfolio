@@ -1,0 +1,36 @@
+# Runs the Kalshi mispricing scanner every 15 minutes, every day (Kalshi
+# trades around the clock). The scan happens here on GitHub, not on Vercel:
+# reading all ~160,000 markets is ~365 MB a time, which would use up Vercel's
+# free compute. GitHub then posts just the finds to the site, which records
+# them and emails Ethan (site/src/app/api/kalshi-arb/run). It only reads
+# public market data and never trades.
+#
+# Needs one repository secret: CRON_SECRET (same value as in Vercel), the
+# one the Signal Trader workflow already uses. GitHub can start scheduled
+# runs late or skip one when it's busy; the minutes are off the :00/:15
+# marks for that reason.
+name: Kalshi Scanner
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch: # the "Run workflow" button, for testing by hand
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The scanner has no package dependencies, so it runs with tsx alone
+      # instead of installing the whole site.
+      - name: Scan Kalshi and post the finds
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: npx -y tsx@4 scripts/kalshi-scan.ts

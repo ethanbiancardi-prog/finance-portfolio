@@ -58,11 +58,17 @@ Measure the time it takes for a real-world event to show up in the stock price.
 - **Data:** event times from EDGAR (free, timestamped); intraday bars from Alpaca for the
   fast part, daily bars for the slow tail.
 
-### 16. Kalshi mispricing / arbitrage engine — talk through first
+### 16. Kalshi mispricing / arbitrage engine — phase 1 built Dec 10 2026
 Find Kalshi prediction-market contracts that look mispriced: related contracts whose
-prices don't add up, or that disagree with other markets or data. Open questions before
-building: Kalshi API terms, whether it only flags or ever trades (real-money trading is
-something Claude can't execute), and how it fits the site.
+prices don't add up, or that disagree with other markets or data.
+- **Phase 1 (built, alerts only):** scanner every 15 min on GitHub, emails on new gaps,
+  records how often they appear and how long they last (`/api/kalshi-arb`). First live
+  scans (Dec 10 2026): 0 real finds across ~160k markets. Let it run a few weeks.
+- **Phase 2:** practice-trade the finds on Kalshi's demo account; needs a Kalshi API key
+  that Ethan holds. Only if phase 1 shows gaps that last longer than one 15-min check.
+- **Phase 3:** real money, small limits Ethan sets, only if phase 2 holds up.
+- Possible extras: a page on the site showing the record; the calibration-study bias
+  (e.g. overpriced long shots) as a statistical, not guaranteed, signal.
 
 ### 3. Balance sheet / 3-statement model 🟡
 Interactive linked statements: change an assumption, watch it flow through IS → BS → CF.
