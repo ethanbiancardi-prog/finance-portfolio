@@ -93,6 +93,10 @@ export default function Nav() {
     };
   }, [open]);
 
+  // PRISM Learn (/learn) is a separate course with its own header
+  // (app/learn/layout.tsx), so the trading site's nav stays off it.
+  if (pathname.startsWith("/learn")) return null;
+
   return (
     <nav className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div ref={navRef} className="flex w-full flex-wrap items-center gap-x-0.5 gap-y-1 px-3 py-1.5 sm:gap-x-1 sm:px-6 lg:px-10">
