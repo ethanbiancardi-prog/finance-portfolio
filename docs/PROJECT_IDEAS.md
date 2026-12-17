@@ -11,14 +11,6 @@ _Nothing queued. Pick the next one from the list below._
 
 ## Ideas to build
 
-### 12. Indicator Scorecard 🟢→🟡 (2–3 sessions)
-For every time a chart signal fired since 2017 across the ~94-stock universe (crossed the
-200-day average, RSI under 30, 52-week-high breakout, 12-month momentum…), measure the
-stock's return over the next 5/20/60 days against an average day. A table of which
-signals had an edge and which didn't. Reuses the price table and indicator helpers in
-`lib/strategyLab.ts`; no new data cost. Frame as evidence, not advice.
-**Why it impresses:** "I tested which chart signals actually work — most don't."
-
 ### 11. Users run their own trading algorithm 🟢→🟡
 Signed-in users already have a paper portfolio and a saved fixed-weight strategy run
 nightly by `lib/strategyRunner.ts`. Level 1 (1–2 sessions): let them pick one of the

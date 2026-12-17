@@ -19,6 +19,7 @@ const TRADING: NavItem[] = [
   { href: "/rotation", label: "Momentum", hint: "Automated momentum + leverage strategy" },
   { href: "/quant/strategy-lab", label: "Strategy Lab", hint: "Five trading strategies tested on 10 years of real prices" },
   { href: "/quant/rule-tester", label: "Rule Tester", hint: "Flip the bot's rules, see $100K since 2017, and AI vs simple rules" },
+  { href: "/quant/indicator-scorecard", label: "Indicator Scorecard", hint: "Which chart signals actually worked since 2017 (most didn't)" },
   { href: "/quant/backtester", label: "Regime Backtester", hint: "The strategy through 2008, 2020, 2022 and a bull run" },
   // Signed-in only: signed out, proxy.ts sends this to /login first.
   { href: "/calibration", label: "Calibration Tracker", hint: "Your predictions scored against Kalshi markets (sign in)" },
