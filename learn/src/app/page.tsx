@@ -28,7 +28,7 @@ export default function LearnHome() {
                   <div className="min-w-0 flex-1">
                     {l.ready ? (
                       <Link
-                        href={`/learn/${l.slug}`}
+                        href={`/${l.slug}`}
                         className="text-xs text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
                       >
                         {l.title}

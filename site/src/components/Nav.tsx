@@ -38,7 +38,6 @@ const ENTRIES: Entry[] = [
   { href: "/sustainability", label: "Sustainability" },
   { key: "trading", label: "Trading", items: TRADING },
   { key: "tools", label: "Tools", items: TOOLS },
-  { href: "/education", label: "Learn" },
   { href: "/about", label: "About" },
 ];
 
@@ -93,10 +92,6 @@ export default function Nav() {
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
-
-  // PRISM Learn (/learn) is a separate course with its own header
-  // (app/learn/layout.tsx), so the trading site's nav stays off it.
-  if (pathname.startsWith("/learn")) return null;
 
   return (
     <nav className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">

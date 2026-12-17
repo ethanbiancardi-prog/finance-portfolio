@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { GLOSSARY, type GlossaryEntry, type GlossaryKey } from "@/lib/glossary";
 
@@ -77,14 +76,6 @@ export function Term({ term, children, className }: { term: GlossaryKey; childre
         >
           <span className="block text-[11px] font-semibold text-foreground">{entry.term}</span>
           <span className="mt-1 block text-[11px] leading-5 text-zinc-500 dark:text-zinc-400">{entry.definition}</span>
-          {entry.noteSlug && (
-            <Link
-              href={`/education/${entry.noteSlug}`}
-              className="mt-2 inline-block text-[11px] text-accent underline decoration-border underline-offset-4 hover:decoration-accent"
-            >
-              Read the note →
-            </Link>
-          )}
         </span>
       )}
     </span>

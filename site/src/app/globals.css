@@ -656,16 +656,3 @@ input[type="number"] {
   .eco-spin, .eco-spin-slow, .eco-spin-rev, .eco-pulse, .eco-live-dot { animation: none; }
 }
 
-/* PRISM Learn: a variable that just changed in a "watch it run" animation
-   glows in the accent colour for a moment. */
-@keyframes learn-flash {
-  from { background: color-mix(in srgb, var(--accent) 35%, transparent); }
-  to { background: transparent; }
-}
-.learn-flash {
-  animation: learn-flash 900ms ease-out;
-  border-radius: 2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .learn-flash { animation: none; color: var(--accent); }
-}

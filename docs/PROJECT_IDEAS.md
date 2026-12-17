@@ -73,7 +73,7 @@ table. Very demo-able in an interview.
 ### 10. Finance blog / market notes 🟢 (ongoing)
 Short write-ups: a valuation you did, something you learned building these tools, a
 market event explained. Recruiters and alumni actually read these, and it feeds LinkedIn
-content. `/education` covers part of this.
+content. PRISM Learn (separate site, `learn/`) covers part of this.
 
 ### 18. Sustainability-linked bond (SLB) step-up & penalty simulator 🟡
 A pricing and valuation dashboard for corporate debt whose coupon depends on hitting

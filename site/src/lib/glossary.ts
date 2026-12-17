@@ -1,32 +1,32 @@
-import { NOTES } from "@/app/education/content";
-
-// Hover definitions for finance terms used as labels around the site. Where
-// an Education entry covers the term, the definition is the note's own one-line
-// body and the entry links to the full note — so the tooltip and the note
-// never say different things. Terms without a note get a short definition
-// written here.
-export type GlossaryEntry = { term: string; definition: string; noteSlug?: string };
-
-function fromNote(slug: string, term: string, definition?: string): GlossaryEntry {
-  const note = NOTES.find((n) => n.slug === slug);
-  if (!note) throw new Error(`glossary: no quant note with slug "${slug}"`);
-  return { term, definition: definition ?? note.body, noteSlug: slug };
-}
+// Hover definitions for finance terms used as labels around the site.
+export type GlossaryEntry = { term: string; definition: string };
 
 export const GLOSSARY = {
-  sharpe: fromNote("sharpe-ratio", "Sharpe ratio"),
-  drawdown: fromNote("max-drawdown", "Max drawdown"),
-  beta: fromNote(
-    "beta-capm",
-    "Beta vs SPY",
-    "How much the account tends to move for every 1% move in the S&P 500 (SPY). Beta of 1 means it swings with the market; 0.5 means half as much; near 0 means its moves aren't tied to the market at all.",
-  ),
-  volatility: fromNote(
-    "sharpe-ratio",
-    "Volatility (annualized)",
-    "How much the account's daily returns bounce around, scaled to a yearly figure. 15% means a typical year sees swings of roughly that size; higher means a rougher ride. It's the risk measure Sharpe divides by.",
-  ),
-  momentum: fromNote("momentum", "Momentum score"),
+  sharpe: {
+    term: "Sharpe ratio",
+    definition:
+      "Return earned per unit of risk taken, above what a risk-free investment (a T-bill) would pay with no risk at all. A higher Sharpe means better risk-adjusted performance, not just a higher return, since a higher return earned by taking on much more risk isn't actually an improvement.",
+  },
+  drawdown: {
+    term: "Max drawdown",
+    definition:
+      "The worst peak-to-trough decline an account has experienced over a period: a plain, concrete answer to \"how bad could it get\" that a total-return number alone doesn't show. A portfolio can have a great average return and still be gut-wrenching to hold if its drawdowns are severe.",
+  },
+  beta: {
+    term: "Beta vs SPY",
+    definition:
+      "How much the account tends to move for every 1% move in the S&P 500 (SPY). Beta of 1 means it swings with the market; 0.5 means half as much; near 0 means its moves aren't tied to the market at all.",
+  },
+  volatility: {
+    term: "Volatility (annualized)",
+    definition:
+      "How much the account's daily returns bounce around, scaled to a yearly figure. 15% means a typical year sees swings of roughly that size; higher means a rougher ride. It's the risk measure Sharpe divides by.",
+  },
+  momentum: {
+    term: "Momentum score",
+    definition:
+      "Momentum is the tendency of a stock's recent trend to persist a bit longer than random chance would predict. Ranking by trailing return alone rewards a lucky spike as much as a real trend, so the sector rotation strategy divides by the volatility of daily returns over the same window, a risk-adjusted score, since a smooth 20% climb is a more convincing trend than a choppy, coin-flip one.",
+  },
   equity: {
     term: "Equity",
     definition:

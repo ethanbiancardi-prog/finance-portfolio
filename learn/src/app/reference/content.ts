@@ -1,9 +1,6 @@
-// The Education section has two tracks. "fundamentals" entries explain a
-// concept and use the note format below, ordered beginner to advanced by
-// `level`. "tools" entries are guides to one tool on this site and add a
-// `guide` block: what it does, how to read its output, and a walkthrough you
-// can follow in the tool itself.
-export type Track = "fundamentals" | "tools";
+// The reference notes: one finance concept each, ordered beginner to
+// advanced by `level`. Each has intuition, the formula, a worked example
+// with real numbers, when it is useful and when it breaks.
 
 export type NoteDetail = {
   summary: string;
@@ -15,28 +12,13 @@ export type NoteDetail = {
   glossary: { term: string; definition: string }[];
 };
 
-export type GuideDetail = {
-  // What the tool does, in one paragraph, before any finance vocabulary.
-  does: string;
-  // The concept the tool is built on, and why the tool needs it.
-  concept: string[];
-  // How to read each part of what the tool puts on screen.
-  reading: { part: string; means: string }[];
-  // A walkthrough the reader can repeat in the live tool, with real inputs.
-  walkthrough: { setup: string; steps: { label: string; calc: string }[]; result: string };
-  glossary: { term: string; definition: string }[];
-};
-
 export type Note = {
   slug: string;
   label: string;
   title: string;
   body: string;
   formula: string;
-  href: string;
-  cta: string;
-  track: Track;
-  // Ordering inside a track: 1 is the most introductory. Ties keep array order.
+  // 1 is the most introductory. Ties keep array order.
   level: number;
   // Free-text tags, used by the search box on the landing page.
   tags: string[];
@@ -45,34 +27,30 @@ export type Note = {
   // someone who is stuck, and "read it again" is not help. It names the one
   // sentence people actually get stuck on and answers that.
   stuck?: { title: string; body: string };
-  detail?: NoteDetail;
-  guide?: GuideDetail;
+  detail: NoteDetail;
 };
 
 export const NOTES: Note[] = [
   {
     slug: "momentum",
-    track: "fundamentals",
     level: 11,
     tags: ["momentum", "trend", "volatility", "ranking", "rotation"],
     label: "momentum & volatility",
     title: "Momentum & Volatility",
-    body: "Momentum is the tendency of a stock's recent trend to persist a bit longer than random chance would predict. Ranking by trailing return alone rewards a lucky spike as much as a real trend, so the sector rotation strategy divides by the volatility of daily returns over the same window, a risk-adjusted score, since a smooth 20% climb is a more convincing trend than a choppy, coin-flip one.",
+    body: "Momentum is the tendency of a stock's recent trend to persist a bit longer than random chance would predict. Ranking by trailing return alone rewards a lucky spike as much as a real trend, so a common fix is to divide by the volatility of daily returns over the same window, a risk-adjusted score, since a smooth 20% climb is a more convincing trend than a choppy, coin-flip one.",
     formula: "momentumScore = trailingReturn / stdev(dailyReturns)",
-    href: "/rotation",
-    cta: "See it rank real stocks →",
     detail: {
       summary:
-        "Momentum is the observation that stocks which have been rising over the past few months tend to keep rising a little longer than pure chance would predict. It matters because it's one of the few patterns that has held up across decades and markets, but a raw return ranking can't tell a real trend from a one-day spike, so the rotation strategy divides return by volatility to reward the steady climbers.",
+        "Momentum is the observation that stocks which have been rising over the past few months tend to keep rising a little longer than pure chance would predict. It matters because it's one of the few patterns that has held up across decades and markets, but a raw return ranking can't tell a real trend from a one-day spike, so a common fix is to divide return by volatility, which rewards the steady climbers.",
       intuition: [
         "Two stocks are both up 20% over the last quarter. One rose about a third of a percent every day like clockwork; the other went nowhere for two months, then jumped 25% on a takeover rumor and gave some back. Both have the same trailing return, but only one of them has a trend you'd expect to continue. The second is just noise that happened to land on 20%.",
         "Dividing return by volatility is the fix. Volatility measures how much the daily moves bounced around, so a smooth 20% climb keeps almost all of its score while a jumpy 20% gets cut down. What's left is roughly \"how many units of steady progress did this stock make\", which is what a trend actually is.",
-        "The rotation strategy does this for ~90 candidates every month, keeps the top two in each sector, and equal-weights them. It doesn't try to predict which stock wins next; it just leans into whichever ones are already moving convincingly and re-checks every month.",
+        "A typical momentum strategy does this for a list of candidates every month, keeps the top few, and equal-weights them. It doesn't try to predict which stock wins next; it just leans into whichever ones are already moving convincingly and re-checks every month.",
       ],
       formula: {
         expression: "score = R(t−n, t) / σ(daily returns over the same window)",
         variables: [
-          { symbol: "R(t−n, t)", meaning: "Trailing return: the percent change in price from n trading days ago to today (the strategy uses ~3 months)." },
+          { symbol: "R(t−n, t)", meaning: "Trailing return: the percent change in price from n trading days ago to today (about 3 months is a common choice)." },
           { symbol: "σ", meaning: "The standard deviation of the daily returns inside that same window, how choppy the ride was." },
           { symbol: "score", meaning: "Return per unit of choppiness. Higher means a larger, smoother trend. Only the rank matters, not the number itself." },
         ],
@@ -86,7 +64,7 @@ export const NOTES: Note[] = [
           { label: "Rank", calc: "A ranks 2.5× higher than B despite identical returns" },
         ],
         result:
-          "A's 20% came from a consistent grind higher; B's came with two and a half times the daily turbulence. The strategy would pick A if only one slot were left in the sector. Notice this doesn't say A will go up; it says A's recent behavior looks more like a persistent trend than B's does.",
+          "A's 20% came from a consistent grind higher; B's came with two and a half times the daily turbulence. A risk-adjusted ranking would pick A if only one slot were left. Notice this doesn't say A will go up; it says A's recent behavior looks more like a persistent trend than B's does.",
       },
       useful: [
         "Ranking a large basket of stocks against each other, momentum is a cross-sectional signal, meaning it's about which stocks are moving more than others, not whether the market goes up.",
@@ -95,7 +73,7 @@ export const NOTES: Note[] = [
       ],
       breaks: [
         "Momentum crashes. When a trend reverses sharply (a market bottom, a sector rotation), last quarter's leaders are exactly the stocks that fall hardest. The signal has fat left tails.",
-        "It generates turnover. Rebalancing monthly into whatever's moving means a lot of buying and selling; in a real account, commissions, spreads, and taxes eat into the edge. Not an issue on a paper account, which is why STRATEGY.md flags it.",
+        "It generates turnover. Rebalancing monthly into whatever's moving means a lot of buying and selling; in a real account, commissions, spreads, and taxes eat into the edge. Backtests that skip these costs flatter the strategy.",
         "It's sensitive to the lookback window. Three months and six months can rank the same stocks very differently. There's no single \"right\" window, only convention.",
         "Dividing by volatility rewards low-vol names by construction, so the ranking can tilt toward sleepy large caps even when their trend is modest.",
       ],
@@ -115,15 +93,12 @@ export const NOTES: Note[] = [
   },
   {
     slug: "sharpe-ratio",
-    track: "fundamentals",
     level: 9,
     tags: ["sharpe", "risk-adjusted", "volatility", "risk free rate"],
     label: "sharpe ratio",
     title: "Sharpe Ratio",
     body: "Return earned per unit of risk taken, above what a risk-free investment (a T-bill) would pay with no risk at all. A higher Sharpe means better risk-adjusted performance, not just a higher return, since a higher return earned by taking on much more risk isn't actually an improvement.",
     formula: "Sharpe = (annualReturn − riskFreeRate) / annualVolatility",
-    href: "/paper-trading",
-    cta: "See the live account's Sharpe →",
     detail: {
       summary:
         "The Sharpe ratio measures how much return an investment earned for each unit of risk it took on, after subtracting what you could have earned risk-free. It matters because raw return is misleading on its own: a 15% return from a wild, swingy portfolio is a worse result than 12% from a steady one, and Sharpe is the standard way to make that comparison fair.",
@@ -167,7 +142,7 @@ export const NOTES: Note[] = [
         "Measured over long windows (multiple years), where the volatility estimate is stable.",
       ],
       breaks: [
-        "Short windows. Over a few weeks, one or two big days dominate both the return and the volatility, so the ratio swings wildly and can be meaningless. The paper-trading page flags this for exactly that reason.",
+        "Short windows. Over a few weeks, one or two big days dominate both the return and the volatility, so the ratio swings wildly and can be meaningless. Treat a Sharpe ratio from a few weeks of data as close to meaningless.",
         "It treats upside and downside swings the same. A portfolio that occasionally jumps up gets penalized as much as one that occasionally crashes. The Sortino ratio is a variant that only counts downside volatility.",
         "It assumes returns are roughly normally distributed. Strategies with fat tails (rare but severe losses, like selling options) can show a great Sharpe for years and then lose it all in one event.",
         "Negative excess returns make it hard to interpret: two losing portfolios can rank in a counterintuitive order because dividing a negative number by a larger volatility makes it look less bad.",
@@ -188,15 +163,12 @@ export const NOTES: Note[] = [
   },
   {
     slug: "max-drawdown",
-    track: "fundamentals",
     level: 10,
     tags: ["drawdown", "loss", "risk", "recovery"],
     label: "max drawdown",
     title: "Max Drawdown",
     body: "The worst peak-to-trough decline an account has experienced over a period: a plain, concrete answer to \"how bad could it get\" that a total-return number alone doesn't show. A portfolio can have a great average return and still be gut-wrenching to hold if its drawdowns are severe.",
     formula: "maxDrawdown = min((value − runningPeak) / runningPeak)",
-    href: "/paper-trading",
-    cta: "See the live account's drawdown →",
     detail: {
       summary:
         "Max drawdown is the largest percentage drop a portfolio suffered from a high point to the low that followed, before it made a new high. It matters because it's the number you'd actually have lived through: two portfolios can end a year at the same value while one of them spent a stretch down 40% along the way, and that stretch is where people panic and sell.",
@@ -250,15 +222,12 @@ export const NOTES: Note[] = [
   },
   {
     slug: "beta-capm",
-    track: "fundamentals",
     level: 8,
     tags: ["beta", "capm", "market risk", "expected return"],
     label: "beta & capm",
     title: "Beta & CAPM",
     body: "Beta measures how much a portfolio tends to move for every 1% move in a benchmark like the S&P 500. Beta of 1 means it moves with the market; below 1 means smaller swings than the market. It's the central building block of CAPM (the Capital Asset Pricing Model), which says expected return should scale with how much market risk you're actually exposed to.",
     formula: "beta = Cov(portfolio, benchmark) / Var(benchmark)",
-    href: "/paper-trading",
-    cta: "See the live account's beta vs SPY →",
     detail: {
       summary:
         "Beta measures how much a stock or portfolio tends to move when the overall market moves: a beta of 1.2 means it typically rises or falls about 1.2% for every 1% the market does. It matters because it separates the risk you're taking just by being in the market from the risk specific to your picks, and it's the input CAPM uses to say what return a given amount of market exposure should earn.",
@@ -294,7 +263,7 @@ export const NOTES: Note[] = [
         "Setting a fair benchmark. Judging a beta-0.5 portfolio against the full S&P is unfair; CAPM gives the return it should have earned for its actual exposure.",
       ],
       breaks: [
-        "Beta isn't stable. Measured over one year versus three, or daily versus monthly, the same stock can show materially different betas. On a short window like the paper account's, treat it as a rough read.",
+        "Beta isn't stable. Measured over one year versus three, or daily versus monthly, the same stock can show materially different betas. On a short window, treat it as a rough read.",
         "CAPM's empirical record is weak. Low-beta stocks have historically earned more than the model says and high-beta stocks less, the \"low-beta anomaly.\" The model is a clean framework, not a reliable forecast.",
         "One factor isn't enough. Size, value, momentum and profitability all explain returns beyond beta, which is why multi-factor models replaced CAPM in practice.",
         "Beta says nothing about non-market risk. A biotech with beta 0.3 can still lose 80% on a failed trial; that risk is real, it just isn't correlated with SPY.",
@@ -316,15 +285,12 @@ export const NOTES: Note[] = [
   },
   {
     slug: "correlation-diversification",
-    track: "fundamentals",
     level: 6,
     tags: ["diversification", "correlation", "portfolio", "risk"],
     label: "correlation & diversification",
     title: "Correlation & Diversification",
     body: "Combining two volatile assets doesn't just average their risk: if they don't move together, the combination can end up less volatile than either asset held alone. That's the entire mathematical case for diversification, and it only works when correlation between the assets is meaningfully below 1.",
     formula: "Var(portfolio) = wᵀ · Cov · w",
-    href: "/optimizer",
-    cta: "See it with real tickers →",
     detail: {
       summary:
         "Correlation measures how much two assets move together, from +1 (in lockstep) to −1 (opposite) with 0 meaning no relationship. It matters because it's the reason diversification works at all: mixing assets that don't move together lowers the portfolio's risk by more than a simple average would suggest, without necessarily giving up return.",
@@ -357,7 +323,7 @@ export const NOTES: Note[] = [
       useful: [
         "Building a core portfolio: combining asset classes with low correlation (stocks, bonds, gold, international) is the most reliable free lunch in investing.",
         "Judging whether a new holding actually adds diversification, or is just another bet on the same thing under a different ticker.",
-        "The optimizer's efficient frontier is built entirely from this math; the whole curve exists because of cross terms.",
+        "The efficient frontier in portfolio optimization is built entirely from this math; the whole curve exists because of cross terms.",
       ],
       breaks: [
         "Correlations spike in a crisis. Assets that looked independent in calm markets often crash together when everyone sells at once, diversification fails exactly when you need it most.",
@@ -380,27 +346,24 @@ export const NOTES: Note[] = [
   },
   {
     slug: "mean-variance",
-    track: "fundamentals",
     level: 12,
     tags: ["optimizer", "efficient frontier", "mean variance", "weights"],
     label: "mean-variance optimization",
     title: "Mean-Variance Optimization",
-    body: "Given a set of assets' expected returns and how they move together, there's a whole frontier of \"best possible\" portfolios (for any level of risk, one specific weighting maximizes expected return. The optimizer approximates this frontier by sampling thousands of random portfolios rather than solving it analytically with matrix inversion) simpler code, at the cost of being an approximation rather than the exact frontier.",
+    body: "Given a set of assets' expected returns and how they move together, there's a whole frontier of \"best possible\" portfolios (for any level of risk, one specific weighting maximizes expected return. You can solve for it exactly with matrix algebra, or approximate it by sampling thousands of random portfolios: simpler code, at the cost of being an approximation.)",
     formula: "E[Rp] = w · R̄   |   Var(Rp) = wᵀ · Cov · w",
-    href: "/optimizer",
-    cta: "See the sampled frontier →",
     detail: {
       summary:
         "Mean-variance optimization asks a precise question: given a set of assets, what mix gives the highest expected return for each level of risk? The answers trace a curve called the efficient frontier. It matters because it turns \"diversify\" from a slogan into a calculation, and because its failure modes teach you exactly why real portfolios don't just run the math and trust it.",
       intuition: [
         "Picture every possible way to split money across your assets as a dot on a chart: risk on the x-axis, expected return on the y-axis. Thousands of dots form a cloud. Most of them are bad, for any given risk level there's some other dot higher up that earns more. The dots along the top-left edge of the cloud are the ones no other dot beats. That edge is the efficient frontier.",
         "Why is there an edge at all? Because of correlation. If every asset moved in lockstep, mixing them would just average their risk and return and the cloud would collapse to a straight line. Correlations below 1 let a blend have less risk than its parts, which bends the edge outward. The frontier is literally the shape of diversification.",
-        "The optimizer on this site doesn't solve for the frontier with calculus. It throws thousands of random weightings at the wall, plots them all, and highlights the two that matter most: the lowest-risk dot and the one with the best return-per-risk (max Sharpe). That's an approximation, but it's visible and honest about being one.",
+        "A simple way to find the frontier without calculus: throw thousands of random weightings at the wall, plot them all, and highlight the two that matter most: the lowest-risk dot and the one with the best return-per-risk (max Sharpe). That's an approximation, but it's visible and honest about being one.",
       ],
       formula: {
         expression: "E[Rp] = Σ wi·E[Ri]   |   σp² = wᵀ Σ w   |   maximize (E[Rp] − Rf) / σp",
         variables: [
-          { symbol: "wi", meaning: "Weight in asset i. All weights sum to 1; the optimizer also keeps each ≥ 0 (no shorting)." },
+          { symbol: "wi", meaning: "Weight in asset i. All weights sum to 1; a long-only portfolio also keeps each ≥ 0 (no shorting)." },
           { symbol: "E[Ri]", meaning: "Expected annual return of asset i, estimated here from its historical average." },
           { symbol: "E[Rp]", meaning: "Portfolio expected return: a plain weighted average of the assets' expected returns." },
           { symbol: "Σ", meaning: "Covariance matrix of the assets' returns; encodes every volatility and every pairwise correlation." },
@@ -448,15 +411,12 @@ export const NOTES: Note[] = [
   },
   {
     slug: "monte-carlo",
-    track: "fundamentals",
     level: 13,
     tags: ["monte carlo", "simulation", "probability", "retirement"],
     label: "monte carlo simulation",
     title: "Monte Carlo Simulation",
     body: "Instead of assuming one \"expected\" future, simulate thousands of possible ones by drawing a random annual return from a distribution fit to real historical data, then look at the spread of outcomes. It turns \"what will my portfolio be worth in 30 years\" into a range and a probability, instead of a single, misleadingly precise number.",
     formula: "balance_t = balance_(t-1) × (1 + N(μ, σ)) + contribution",
-    href: "/monte-carlo",
-    cta: "Run a simulation →",
     detail: {
       summary:
         "A Monte Carlo simulation replaces a single \"expected\" forecast with thousands of randomly generated possible futures, each drawn from a distribution fitted to real history. It matters because compounding is sensitive to the order and size of returns, so the question \"what will my portfolio be worth in 30 years\" has no single answer, only a range, and a probability of clearing whatever goal you care about.",
@@ -515,22 +475,19 @@ export const NOTES: Note[] = [
   },
   {
     slug: "income-statement",
-    track: "fundamentals",
     level: 1,
     tags: ["income statement", "revenue", "profit", "margin", "earnings", "10-K", "P&L"],
     label: "reading an income statement",
     title: "Reading an Income Statement",
     body: "The income statement answers one question: over the last year, did money coming in beat money going out? It starts at revenue and subtracts costs in layers until what's left is profit. Each layer strips out a different kind of expense, which is why there are several profit lines rather than one, and why people argue about which one matters.",
     formula: "netIncome = revenue − COGS − operatingExpenses − interest − tax",
-    href: "/research",
-    cta: "Pull a real one from a 10-K →",
     stuck: {
       title: "If only one thing sticks, make it this",
       body: "The income statement is one subtraction problem written out in stages. Start with everything the company sold, then take away costs in layers. Every scary-looking line is either a cost being subtracted or a subtotal telling you where you stand after that layer. You do not need to know all of them to read one.",
     },
     detail: {
       summary:
-        "The income statement is a company's scorecard for a period, usually a quarter or a year. It begins with revenue, the total value of what the company sold, and subtracts costs in layers until it reaches net income, the profit left for shareholders. It matters because it's where almost every ratio on this site starts, and because the layers tell you *where* a company makes or loses money, not just whether it did.",
+        "The income statement is a company's scorecard for a period, usually a quarter or a year. It begins with revenue, the total value of what the company sold, and subtracts costs in layers until it reaches net income, the profit left for shareholders. It matters because it's where almost every financial ratio starts, and because the layers tell you *where* a company makes or loses money, not just whether it did.",
       intuition: [
         "Imagine a coffee shop that sold $300,000 of coffee last year. That's revenue, the top line. The beans, cups and milk cost $120,000 — those costs rise and fall with how much coffee you sell, so they're cost of goods sold, and revenue minus them is gross profit, $180,000. Gross profit answers: does the product itself make money before anything else?",
         "Next come the costs of running the business whether or not anyone buys a coffee: rent, the manager's salary, insurance, marketing. Say $130,000. Those are operating expenses, and taking them out leaves operating income, $50,000. This is usually the most honest picture of the actual business, because it's what's left after every cost of operating and nothing else.",
@@ -586,73 +543,6 @@ export const NOTES: Note[] = [
         { term: "Earnings per share", definition: "Net income divided by the number of shares outstanding: the profit attributable to one share." },
         { term: "Accrual accounting", definition: "Recording revenue when it is earned and costs when they are incurred, rather than when cash moves." },
         { term: "Fiscal year", definition: "The twelve-month period a company reports on, which does not have to match the calendar year." },
-      ],
-    },
-  },
-  {
-    slug: "dcf-builder",
-    track: "tools",
-    level: 1,
-    tags: ["dcf", "valuation", "discounted cash flow", "wacc", "terminal value", "intrinsic value"],
-    label: "dcf builder",
-    title: "Guide: DCF Builder",
-    body: "The DCF Builder estimates what one share of a company is worth by projecting the cash it will generate over the next five years, discounting that cash back to today's money, and dividing by the share count. Change any assumption and every number updates, which is the point: a DCF is less a prediction than a way to see which assumption your answer actually depends on.",
-    formula: "valuePerShare = (Σ PV(FCF) + PV(terminalValue) − netDebt) / shares",
-    href: "/dcf-builder",
-    cta: "Open the DCF Builder →",
-    stuck: {
-      title: "If the whole idea feels slippery, start here",
-      body: "A dollar you'll receive in five years is worth less than a dollar today, because today's dollar could be invested in the meantime. That's the entire trick. A DCF guesses the dollars a company will produce in future years, shrinks each one to what it's worth today, and adds them up. Everything else on the page is detail on top of that sentence.",
-    },
-    guide: {
-      does:
-        "You enter eleven assumptions about a company — how fast it grows, how profitable it is, what it spends on equipment, how risky it is — and the tool projects five years of free cash flow, discounts each year back to today, adds a terminal value for everything after year five, subtracts debt, and divides by shares to reach a value per share. It also prints a sensitivity grid: the same calculation rerun across a range of discount rates and terminal growth rates, so you can see how much the answer moves when the two most arguable assumptions change. You can prefill the assumptions from a company's real SEC filing instead of typing them.",
-      concept: [
-        "A company is worth the cash it will hand its owners over its life. That cash arrives in future years, and money arriving later is worth less than money arriving now, because money you have now can be invested. Discounting is how you convert a future dollar into today's equivalent: divide by (1 + r) for each year you have to wait. At a 9% rate, a dollar five years out is worth about 65 cents today.",
-        "The cash being discounted is free cash flow: operating profit, taxed, plus depreciation added back because it is a bookkeeping charge rather than money leaving, minus the cash actually spent on equipment (capex) and on funding a growing balance of working capital. That last piece catches something people miss — growth consumes cash, because a bigger business ties up more money in inventory and unpaid customer invoices before it collects.",
-        "You cannot project forever, so the model stops at year five and replaces everything after it with a terminal value: the year-five cash flow, grown at a modest constant rate forever, divided by the gap between the discount rate and that growth rate. This single number usually dominates the valuation, which is the most important and least advertised fact about DCFs.",
-        "The discount rate used here is WACC, the blended annual return the company's lenders and shareholders expect. A riskier company has a higher WACC, so its future cash gets shrunk harder and it is worth less today. That is the mechanism by which risk shows up in a valuation.",
-      ],
-      reading: [
-        { part: "Projection table", means: "One row per projected year. Revenue grows at your growth rate, EBIT is revenue times your margin, and FCF is what's left after tax, capex and the change in working capital. The discount factor column shows how much each year is being shrunk." },
-        { part: "PV of FCF", means: "The five projected cash flows, each converted to today's money and added up. This is the part of the value backed by cash flows you can actually see itemised." },
-        { part: "Terminal value / PV of terminal value", means: "Everything after year five, as a lump sum at year five, then discounted to today. Check its share of the total: if it is most of the value, your answer is mostly an assumption about the far future." },
-        { part: "Enterprise value", means: "PV of the five years plus PV of the terminal value. The value of the whole business, before considering who financed it." },
-        { part: "Equity value", means: "Enterprise value minus net debt. Debt has a prior claim on the business, so lenders come out before shareholders." },
-        { part: "Value per share", means: "Equity value divided by shares outstanding. Compare it to the market price: higher suggests the market is more pessimistic than your assumptions, lower suggests the opposite. It does not tell you the market is wrong." },
-        { part: "Sensitivity grid", means: "Value per share recomputed across a range of WACC and terminal growth. A grid that swings wildly means your valuation is an opinion about those two inputs, not a measurement. A tight grid means the answer is robust." },
-      ],
-      walkthrough: {
-        setup:
-          "Open the DCF Builder without changing anything: it loads with $1,000M of revenue, 8% growth, a 20% EBIT margin, a 21% tax rate, D&A at 4% and capex at 5% of revenue, working capital at 10% of revenue, a 9% WACC, 2.5% terminal growth, 100M shares and $200M of net debt. Follow year 1 through by hand, then let the tool do the rest.",
-        steps: [
-          { label: "Year 1 revenue", calc: "1,000 × 1.08 = $1,080M" },
-          { label: "EBIT, then NOPAT", calc: "1,080 × 20% = $216M; after 21% tax = $170.6M" },
-          { label: "Year 1 free cash flow", calc: "170.6 + 43.2 D&A − 54.0 capex − 8.0 ΔNWC = $151.8M" },
-          { label: "Discount it one year", calc: "151.8 / 1.09 = $139.3M in today's money" },
-          { label: "All five years, discounted", calc: "139.3 + 138.0 + 136.8 + 135.5 + 134.3 = $683.9M" },
-          { label: "Terminal value at year 5", calc: "206.6 × 1.025 / (0.09 − 0.025) = $3,257.9M" },
-          { label: "Discount it back five years", calc: "3,257.9 × 0.6499 = $2,117.3M" },
-          { label: "Enterprise value", calc: "683.9 + 2,117.3 = $2,801.2M" },
-          { label: "Equity value, then per share", calc: "2,801.2 − 200 net debt = $2,601.2M ÷ 100M shares = $26.01" },
-        ],
-        result:
-          "$26.01 a share. Now look at what produced it: $2,117M of the $2,801M enterprise value — 76% — is the terminal value, the part standing in for everything after year five. Three quarters of this valuation rests on two numbers you guessed about the distant future. Change terminal growth from 2.5% to 3.5% and the value jumps; drop WACC by a point and it jumps again. That is not a flaw in the tool, it is the honest shape of a DCF, and it is why the sensitivity grid sits next to the answer instead of being hidden behind it.",
-      },
-      glossary: [
-        { term: "Discounted cash flow", definition: "A valuation method that estimates future cash flows and converts them to today's value." },
-        { term: "Free cash flow", definition: "Cash left after operating costs, tax, equipment spending and funding working-capital growth." },
-        { term: "NOPAT", definition: "Net operating profit after tax: operating profit with tax taken out, before any financing costs." },
-        { term: "Discount rate", definition: "The annual rate used to shrink future money to today's value. Higher for riskier cash flows." },
-        { term: "WACC", definition: "Weighted average cost of capital: the blended return a company's lenders and shareholders require." },
-        { term: "Present value", definition: "What a future amount of money is worth today, once discounted." },
-        { term: "Terminal value", definition: "The estimated value of all cash flows after the explicit projection window ends." },
-        { term: "Terminal growth rate", definition: "The constant rate cash flow is assumed to grow at forever after the projection window. Usually near long-run economic growth." },
-        { term: "Enterprise value", definition: "The value of the whole business, before subtracting debt: what all the capital providers share." },
-        { term: "Net debt", definition: "Total debt minus cash on hand. Subtracted from enterprise value because lenders are paid before shareholders." },
-        { term: "Capex", definition: "Capital expenditure: cash spent on long-lived assets like equipment and buildings." },
-        { term: "Working capital", definition: "Money tied up in running the business day to day, mostly inventory and unpaid customer invoices." },
-        { term: "Sensitivity analysis", definition: "Rerunning a model across a range of assumptions to see how much the answer depends on them." },
       ],
     },
   },

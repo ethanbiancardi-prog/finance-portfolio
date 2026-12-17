@@ -20,6 +20,9 @@ works." Favour simple, readable code and comment the financial formulas.
 
 ## Live site & deploy
 
+**PRISM Learn is a separate site** (Dec 2026): the beginner quant-finance course and the finance reference notes live in `learn/` at the repo root, a standalone Next.js app deployed as its own Vercel project. The trading site (`site/`) has no Learn or Education pages or links; keep it that way. See `learn/README.md`.
+
+
 - **Live:** https://ethanbiancardi.vercel.app
 - **Deploy:** push to `main` on `github.com/ethanbiancardi-prog/finance-portfolio`
   → Vercel auto-deploys to production. No manual step.
@@ -61,15 +64,13 @@ calls use `claude-opus-5`.
 - `/quant/backtester` — the live strategy run through four synthetic regimes
 - `/quant/factor-risk` — market/rates/inflation variance attribution
 - `/quant/vol-smile` — options volatility smile with Black-Scholes price and delta
-- `/education` and `/education/[slug]` — two tracks: tool guides and finance fundamentals, with search
-- `/learn` and `/learn/[slug]` — PRISM Learn: a beginner quant-finance course, separate from the trading site (own header in `app/learn/layout.tsx`; `Nav.tsx` hides itself there; no cross-links). 13 lessons in 4 weeks (`app/learn/curriculum.ts`, bodies in `app/learn/lessons/`): Python runs in the browser via Pyodide (`components/learn/`: PythonCell with checks, CodeTracer step-through, matplotlib charts), data in `public/data/learn/` (aapl.csv, prices.csv = SPY + 52 stocks since 2016, earnings.csv from SEC 8-K item 2.02 via `scripts/learn/build-earnings.ts`). Every number in the text comes from running the lesson code; every cited paper has a Crossref-checked DOI
 - `/login` — email + password sign-in (create account on the same form)
 - `/dashboard` — signed-in-only area: name, paper portfolio, strategy, trade journal
 - `/calibration` — signed-in-only Calibration Tracker (phase 1): log predictions with my probability vs. the market's at entry; resolve yes/no; Brier scores (mine vs. market) computed server-side. Resolved rows are locked by a DB trigger (`supabase/migrations/0007_prediction_logs.sql`). Read-only Kalshi link (`lib/kalshi.ts`, public market data, no account/key): paste a kalshi.com link or ticker to fill the form (market % = yes bid/ask midpoint); open Kalshi predictions show the live price and, once settled, a "resolve to match" shortcut (still confirmed by hand). Source saved as `Kalshi: <TICKER>`. Automation (Oct 29): Kalshi-linked predictions auto-resolve when the market settles and get one price point a day in `prediction_prices` (0008), drawn as a trail against your probability (`lib/calibrationTracking.ts`, run on page load as the user and from `api/cron/daily` for everyone); "Today's picks" suggests ~5 live markets and **Rapid mode** deals ~50 fast-settling ones (expected settlement within 14 days) as one-at-a-time cards: tap Much lower/Lower/Same/Higher/Much higher (−20…+20 pts vs the crowd) to log instantly via `/api/calibration/rapid`, which reads the live price server-side (`lib/kalshiPicks.ts`: close-time window read in 2-day slices because Kalshi lists 40k+ markets furthest-first; settle time = Kalshi's expected expiration, not close time; 3–6h caches); a calibration chart of your resolved predictions vs. the market's; "Is Kalshi calibrated?" bins ~6,000 settled Kalshi markets by price 1 day / 1 week before close (`lib/kalshiStudy.ts`, a fifth of 857 series refreshed per weekday into Redis). No Kalshi account, no trading
 - `/about` also holds the contact form (`#message`; bug / question / opportunity, saved to Supabase and emailed via Resend; `/contact?type=` redirects here)
 - `/lab` — design lab: candidate PRISM motifs side by side; unlinked, `noindex`
-- Redirects: `/quant` → `/quant/backtester`, `/statement-analyzer` → `/research`, `/quant-notes(/:slug)` → `/education`, `/client-work` → `/` (section removed Oct 2026), `/industries` → `/research`, `/carbon` → `/sustainability#carbon`, `/contact` → `/about#message`
-- **Nav** (`components/Nav.tsx`): Research · Sustainability · Trading ▾ (Paper Trading, Momentum, Strategy Lab, Rule Tester, Indicator Scorecard, Regime Backtester, Calibration Tracker) · Tools ▾ (DCF, Optimizer, Monte Carlo, Factor Risk, Vol Smile) · Learn (/education) · About. Account pages are out of the nav: the footer (`components/Footer.tsx`) has a small "Sign in" → /dashboard, and the dashboard also links to /calibration
+- Redirects: `/quant` → `/quant/backtester`, `/statement-analyzer` → `/research`, `/client-work` → `/` (section removed Oct 2026), `/industries` → `/research`, `/carbon` → `/sustainability#carbon`, `/contact` → `/about#message`
+- **Nav** (`components/Nav.tsx`): Research · Sustainability · Trading ▾ (Paper Trading, Momentum, Strategy Lab, Rule Tester, Indicator Scorecard, Regime Backtester, Calibration Tracker) · Tools ▾ (DCF, Optimizer, Monte Carlo, Factor Risk, Vol Smile) · About. Account pages are out of the nav: the footer (`components/Footer.tsx`) has a small "Sign in" → /dashboard, and the dashboard also links to /calibration
 
 **API** (all server-side; no key ever reaches the browser)
 - `/api/portfolio` (+ `/trade`, `/strategy`) — the signed-in user's own paper portfolio, Supabase-backed; trades are server-priced and written via `place_paper_trade()`

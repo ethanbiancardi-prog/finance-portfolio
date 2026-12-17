@@ -53,7 +53,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   return (
     <main className="flex w-full flex-1 flex-col bg-background px-4 pb-16 pt-6 sm:px-6">
       <div className="mx-auto w-full max-w-[44rem]">
-        <Link href="/learn" className={linkClass}>
+        <Link href="/" className={linkClass}>
           ← curriculum
         </Link>
         <p className="mt-5 text-[11px] caps-wide text-zinc-500">
@@ -68,7 +68,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         <span className="text-zinc-500">Educational, not investment advice.</span>
         {next &&
           (next.ready ? (
-            <Link href={`/learn/${next.slug}`} className={linkClass}>
+            <Link href={`/${next.slug}`} className={linkClass}>
               next lesson: {next.title} →
             </Link>
           ) : (
